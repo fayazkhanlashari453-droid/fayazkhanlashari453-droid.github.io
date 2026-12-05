@@ -15,7 +15,7 @@
    IDEA: a developer's terminal-lit workbench: every project is a working screen.
    PICTURE: Fayaz's cut-out portrait on a cyan arch with floating project chips.
    COLOUR and TYPE: deep ink ground, ice text, cyan accent; Space Grotesk + Inter.
-   LAYOUT: hero with portrait, work grid, services, about, GitHub, contact. */
+   LAYOUT: hero with portrait, work grid, services, videos, design, about, contact. */
 :root{color-scheme:dark;--bg:#06141c;--bg2:#0b2230;--card:#0e2a3a;--line:#1b4357;--ink:#e6f6fb;--mute:#9cc0cd;--acc:#22d3ee;--acc2:#7ef0c8;--wa:#25d366}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -45,7 +45,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Fayaz Khan, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="fkg" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="90" y2="90"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7ef0c8"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="24" fill="#0b2230" stroke="url(#fkg)" stroke-width="5"/><g fill="none" stroke="url(#fkg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M24 74V26h24"/><path d="M24 50h17"/><path d="M56 26v48"/><path d="M78 26 59 50l19 24"/></g><circle cx="78" cy="26" r="5.5" fill="#7ef0c8"/></svg><span>Fayaz Khan<small>Web · Apps · AI</small></span></a>
   <div class="links">
-    <a href="#work">Work</a><a href="#videos">Videos</a><a href="#design">Design</a><a href="#services">Services</a><a href="#about">About</a><a href="#github">GitHub</a>
+    <a href="#work">Work</a><a href="#videos">Videos</a><a href="#design">Design</a><a href="#services">Services</a><a href="#about">About</a>
     <a class="btn b-wa wa-link" href="https://wa.me/923082560977" target="_blank" rel="noopener">WhatsApp me</a>
   </div>
 </div></nav>
@@ -183,32 +183,19 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 <section class="band alt about" id="about"><div class="wrap">
   <div>
     <h2>About me</h2>
-    <p class="lead" style="margin-top:18px">I'm Fayaz Khan, a student at Sindh Agriculture University, Tando Jam, from Tando Allahyar. I study Social Science with a strong interest in agriculture, rural development and how technology can lift local communities.</p>
-    <p>Alongside my studies I build apps and websites, create AI-generated stories and videos, and have managed Amazon PPC campaigns. I've volunteered at GEAF events and worked on university group projects, which taught me teamwork and how to deliver on time.</p>
-    <p>My goal: a Master's degree abroad, then using what I learn to build technology that helps Pakistan — especially farmers, families and small businesses.</p>
+    <p class="lead" style="margin-top:18px">I'm Fayaz Khan, a builder from Tando Allahyar, Sindh. I take an idea from a rough problem to a working product — the app, the logo, the video and the ads that bring people to it.</p>
+    <p>I've designed and built SaaS prototypes for weddings, home building and electricity bills, run my own AI story channel for a US audience, designed brand identities, and managed Amazon PPC campaigns as a marketing manager.</p>
+    <p>I'm eager to take on new clients and bigger projects. If you have something you want built, designed or grown, send me a message — I reply fast and I care about getting it right.</p>
     <div class="facts">
-      <div><small>Education</small>Sindh Agriculture University, Tando Jam — Social Science</div>
-      <div><small>Based in</small>Tando Allahyar, Sindh, Pakistan · works remotely worldwide</div>
+      <div><small>Available for</small>Freelance, remote and long-term projects</div>
+      <div><small>Based in</small>Pakistan · working with clients worldwide</div>
       <div><small>Languages</small>English, Urdu, Sindhi</div>
-      <div><small>Interests</small>Sustainable agriculture, climate, renewable energy, AI</div>
+      <div><small>What I do</small>Web apps, AI videos, logo design, Amazon PPC</div>
     </div>
   </div>
   <img class="studio" src="assets-fayaz-studio.webp" alt="Fayaz Khan in a studio" width="600" height="717" loading="lazy">
 </div></section>
 
-<style>
-.gh{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:30px}
-.gh img{width:100%;height:auto;display:block;min-height:60px}
-.gh .fallback{display:none;color:var(--mute)}
-</style>
-<section class="band" id="github"><div class="wrap">
-  <div class="head"><h2>Consistency on GitHub</h2><a class="btn b-ghost" href="https://github.com/fayazkhanlashari453-droid" target="_blank" rel="noopener">github.com/fayazkhanlashari453-droid</a></div>
-  <p class="lead" style="margin:0">I code and ship regularly. This chart updates by itself from my GitHub activity.</p>
-  <div class="gh">
-    <img src="https://ghchart.rshah.org/22d3ee/fayazkhanlashari453-droid" alt="Fayaz Khan's GitHub contribution chart" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-    <p class="fallback">The live contribution chart shows on the published site. Open my GitHub profile to see it now.</p>
-  </div>
-</div></section>
 
 <style>
 .contact{background:linear-gradient(135deg,#0b3a4a,#06141c 70%);text-align:center}
@@ -231,7 +218,6 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
     <a href="mailto:fayazkhanlashari453@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 7.2L4.4 7H19.6zM4 9v8h16V9l-8 5.4z"/></svg>Email</a>
     <a href="https://www.facebook.com/fayaz.khan.747795" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7H17l.6-4h-4.1V8.8c0-.5.3-.8.5-.8z"/></svg>Facebook</a>
     <a href="https://www.linkedin.com/in/fayaz-khan-lashari" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 9h4v12H4zM6 3a2.2 2.2 0 110 4.4A2.2 2.2 0 016 3zm5 6h3.8v1.7c.6-1 1.9-2 3.9-2 4 0 4.3 2.6 4.3 6V21h-4v-5.5c0-1.4 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg>LinkedIn</a>
-    <a href="https://github.com/fayazkhanlashari453-droid" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.5.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>GitHub</a>
     <a href="https://www.youtube.com/@FoyoSurvivals" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.8 15.1V8.9l5.7 3.1z"/></svg>YouTube</a>
   </div>
   <p class="wa-num">WhatsApp: <span id="waText">+92 308 2560977</span> · Email: fayazkhanlashari453@gmail.com</p>
@@ -249,7 +235,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <a href="mailto:fayazkhanlashari453@gmail.com">Email</a>
     <a href="https://www.facebook.com/fayaz.khan.747795" target="_blank" rel="noopener">Facebook</a>
     <a href="https://www.linkedin.com/in/fayaz-khan-lashari" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/fayazkhanlashari453-droid" target="_blank" rel="noopener">GitHub</a>
     <a href="https://www.youtube.com/@FoyoSurvivals" target="_blank" rel="noopener">YouTube</a>
   </nav>
 </div></footer>
