@@ -45,7 +45,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Fayaz Khan, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="fkg" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="90" y2="90"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7ef0c8"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="24" fill="#0b2230" stroke="url(#fkg)" stroke-width="5"/><g fill="none" stroke="url(#fkg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M24 74V26h24"/><path d="M24 50h17"/><path d="M56 26v48"/><path d="M78 26 59 50l19 24"/></g><circle cx="78" cy="26" r="5.5" fill="#7ef0c8"/></svg><span>Fayaz Khan<small>Web · Apps · AI</small></span></a>
   <div class="links">
-    <a href="#work">Work</a><a href="#videos">Videos</a><a href="#design">Design</a><a href="#services">Services</a><a href="#about">About</a>
+    <a href="#work">Work</a><a href="#videos">Videos</a><a href="#design">Design</a><a href="#services">Services</a><a href="#about">About</a><a href="#reviews">Reviews</a>
     <a class="btn b-wa wa-link" href="https://wa.me/923082560977" target="_blank" rel="noopener">WhatsApp me</a>
   </div>
 </div></nav>
@@ -214,6 +214,51 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 
 
 <style>
+.rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rev-empty{border:1.5px dashed var(--line);border-radius:18px;padding:28px;display:grid;gap:14px}
+.rev-empty .stars{display:flex;gap:6px}.rev-empty .stars svg{width:26px;height:26px}
+.rform{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);display:grid;gap:14px}
+.rform label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.rform input,.rform textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+.rform textarea{min-height:110px;resize:vertical}
+.rform input:focus,.rform textarea:focus{outline:none;border-color:var(--acc)}
+.rate{display:flex;gap:4px}.rate button{background:none;border:0;padding:4px;cursor:pointer;min-width:44px;min-height:44px}.rate svg{width:30px;height:30px}
+.rform .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.rform .row{grid-template-columns:1fr}}
+.rform .acts{display:flex;flex-wrap:wrap;gap:10px}
+.rform .acts button{font:600 16px Inter,sans-serif;cursor:pointer}.rform .acts .b-wa{border:0}
+.rnote{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:820px){.rev{grid-template-columns:1fr}}
+</style>
+<section class="band" id="reviews"><div class="wrap rev">
+  <div>
+    <h2>Client reviews</h2>
+    <p class="lead" style="margin:14px 0 24px">I only show real reviews from people I've worked with. New client reviews will appear here.</p>
+    <div class="rev-empty">
+      <div class="stars" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z" fill="#22d3ee"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z" fill="#22d3ee"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z" fill="#22d3ee"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z" fill="#22d3ee"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z" fill="#22d3ee"/></svg>
+      </div>
+      <b style="font:700 20px 'Space Grotesk',Inter,sans-serif">Be my next five-star client</b>
+      <p style="margin:0;color:var(--mute)">Hire me for a website, app, logo, t-shirt design, AI video or Amazon PPC — and if you're happy with the work, your review goes right here.</p>
+      <a class="btn b-wa wa-link" style="justify-self:start" href="https://wa.me/923082560977?text=Hi%20Fayaz%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">Start a project</a>
+    </div>
+  </div>
+  <form class="rform" id="rform" novalidate>
+    <b style="font:700 20px 'Space Grotesk',Inter,sans-serif">Worked with me? Leave a review</b>
+    <div class="row">
+      <label>Your name<input id="rName" autocomplete="name" required placeholder="e.g. Ali R."></label>
+      <label>Role or company<input id="rRole" placeholder="e.g. Amazon seller, USA"></label>
+    </div>
+    <div><span style="font-size:14px;font-weight:600">Rating</span><div class="rate" id="rate" role="radiogroup" aria-label="Rating"></div></div>
+    <label>Your review<textarea id="rText" required placeholder="What did I do for you, and how did it go?"></textarea></label>
+    <div class="acts">
+      <button type="submit" class="btn b-wa">Send on WhatsApp</button>
+      <button type="button" class="btn b-ghost" id="rMail" style="background:none">Send by email</button>
+    </div>
+    <p class="rnote" id="rMsg">Your review is sent to me directly. I'll publish it here with your permission.</p>
+  </form>
+</div></section>
+
+<style>
 .contact{background:linear-gradient(135deg,#0b3a4a,#06141c 70%);text-align:center}
 .contact h2{font-size:clamp(32px,5vw,54px);margin-bottom:16px}
 .contact .lead{margin:0 auto}
@@ -288,6 +333,20 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   const step=d=>vbox.scrollBy({left:d*vbox.clientWidth*0.8,behavior:"smooth"});
   document.getElementById("vPrev").addEventListener("click",()=>step(-1));
   document.getElementById("vNext").addEventListener("click",()=>step(1));
+  {
+    let stars=5; const rate=document.getElementById("rate");
+    const star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z" fill="${on?"#fcd34d":"none"}" stroke="#fcd34d" stroke-width="1.5"/></svg>`;
+    const draw=()=>{rate.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===stars}" aria-label="${n} star${n>1?"s":""}" data-n="${n}">${star(n<=stars)}</button>`).join("")};
+    rate.addEventListener("click",e=>{const b=e.target.closest("button");if(b){stars=+b.dataset.n;draw()}});
+    draw();
+    const msg=document.getElementById("rMsg");
+    const build=()=>{const n=document.getElementById("rName").value.trim(),r=document.getElementById("rRole").value.trim(),t=document.getElementById("rText").value.trim();
+      if(!n||!t){msg.textContent="Please add your name and your review.";msg.style.color="#fca5a5";return null}
+      msg.style.color="";msg.textContent="Opening… thank you for your review!";
+      return `Review for Fayaz Khan\nName: ${n}${r?"\nRole: "+r:""}\nRating: ${"★".repeat(stars)}${"☆".repeat(5-stars)} (${stars}/5)\n\n${t}`};
+    document.getElementById("rform").addEventListener("submit",e=>{e.preventDefault();const m=build();if(m)window.open("https://wa.me/923082560977?text="+encodeURIComponent(m),"_blank","noopener")});
+    document.getElementById("rMail").addEventListener("click",()=>{const m=build();if(m)location.href="mailto:fayazkhanlashari453@gmail.com?subject="+encodeURIComponent("Review for Fayaz Khan")+"&body="+encodeURIComponent(m)});
+  }
   document.getElementById("yr").textContent = new Date().getFullYear();
 }
 </script>
