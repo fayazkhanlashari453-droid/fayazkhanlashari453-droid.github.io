@@ -29,6 +29,69 @@ h2{font-size:clamp(30px,4vw,44px)}a{color:inherit}
 .b-wa{background:var(--wa);color:#04210f}.b-ghost{border:1.5px solid var(--line);color:var(--ink)}.b-ghost:hover{background:var(--bg2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+/* ===== Motion layer ===== */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:50}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 75%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:520px;height:520px;left:var(--mx,70%);top:var(--my,30%);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(34,211,238,.13),transparent 60%);pointer-events:none;transition:left .25s ease-out,top .25s ease-out}
+.hero .wrap{position:relative;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.orb.o1{width:340px;height:340px;background:#0e7490;left:-80px;top:20%}.orb.o2{width:280px;height:280px;background:#047857;right:8%;bottom:-60px;animation-duration:22s}
+@keyframes drift{to{transform:translate(60px,-40px) scale(1.15)}}
+/* intro */
+.js .intro{opacity:0;transform:translateY(26px);filter:blur(6px)}
+.js.ready .intro{opacity:1;transform:none;filter:none;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.js.ready .who{transition-delay:.05s}.js.ready h1.intro{transition-delay:.18s}.js.ready .lead.intro{transition-delay:.34s}.js.ready .cta.intro{transition-delay:.48s}.js.ready .tags.intro{transition-delay:.6s}
+h1 .ln{display:inline}
+.hero h1 .ln{color:var(--ink)}
+.rot{display:inline-grid;vertical-align:top;color:var(--acc2);position:relative;perspective:400px}
+.rot .rw{grid-area:1/1;display:inline-block;transition:transform .55s cubic-bezier(.7,0,.2,1),opacity .4s}
+.rot .rw.out{transform:translateY(-70%) rotateX(80deg);opacity:0}.rot .rw.in{transform:translateY(70%) rotateX(-80deg);opacity:0}
+.rot::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:left;animation:uline 2.6s ease-in-out infinite}
+@keyframes uline{0%{transform:scaleX(0)}40%,70%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right}}
+.hero h1 .acc{background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s linear infinite}
+@keyframes sheen{to{background-position:200% 0}}
+/* portrait stage */
+.js .stage{opacity:0;transform:scale(.92) translateY(30px)}
+.js.ready .stage{opacity:1;transform:none;transition:opacity 1.1s .25s,transform 1.2s .25s cubic-bezier(.2,.7,.2,1)}
+.stage{transform-style:preserve-3d}
+.glow{position:absolute;left:10%;right:10%;top:20%;bottom:0;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.45),transparent 65%);filter:blur(40px);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55;transform:scale(1.08)}}
+.ring::before{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:3px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--acc) 85%,var(--acc2) 95%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.orbit{position:absolute;left:50%;top:52%;width:112%;aspect-ratio:1;border:1px dashed rgba(126,240,200,.25);border-radius:50%;transform:translate(-50%,-50%);animation:rot 40s linear infinite;pointer-events:none}
+.orbit::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--acc2);box-shadow:0 0 14px var(--acc2)}
+@keyframes rot{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.portrait,.chip{transition:transform .3s ease-out}
+.js .chip{opacity:0}.js.ready .chip{opacity:1;transition:opacity .6s,transform .3s ease-out}
+.js.ready .c1{transition-delay:.9s,0s}.js.ready .c2{transition-delay:1.1s,0s}.js.ready .c3{transition-delay:1.3s,0s}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:#071a24;padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq-track{display:flex;gap:28px;width:max-content;animation:mq 38s linear infinite;align-items:center}
+.mq-track span{font:700 clamp(18px,2.2vw,26px) "Space Grotesk",Inter,sans-serif;color:var(--ink);white-space:nowrap}
+.mq-track i{font-style:normal;color:var(--acc)}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* scroll reveal */
+.js .rv{opacity:0;transform:translateY(40px)}
+.js .rv.on{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+/* tilt */
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt.t-on{transition:transform .12s ease-out}
+.tilt .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.14),transparent 45%);opacity:0;transition:opacity .3s;border-radius:inherit;z-index:2}
+.tilt:hover .shine{opacity:1}
+.proj,.logos figure,.tees figure,.svc>div{position:relative}
+.svc>div{transition:transform .3s,border-color .3s,box-shadow .3s}.svc>div:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 18px 40px -20px rgba(34,211,238,.5)}
+.mag{transition:transform .2s ease-out}
+.btn.b-wa{position:relative;overflow:hidden}
+.btn.b-wa::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+h2{position:relative}
+@media (prefers-reduced-motion:reduce){.js .intro,.js .stage,.js .chip,.js .rv{opacity:1!important;transform:none!important;filter:none!important}.mq-track,.orb,.orbit,.glow,.ring::before,.rot::after,h1 .acc,.btn.b-wa::after{animation:none!important}.hero::after{display:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -73,28 +136,31 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 @media(max-width:520px){.chip{font-size:12px;padding:8px 10px}.chip b{font-size:14px}.c1{left:0}.c2{right:0}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 </style>
-<header class="band hero" id="top"><div class="wrap">
+<div class="progress" id="prog"></div>
+<header class="band hero" id="top"><span class="orb o1"></span><span class="orb o2"></span><div class="wrap">
   <div>
-    <div class="who">
+    <div class="who intro">
       <div><b>Fayaz Khan</b><small>Web &amp; app developer · AI content creator · Tando Allahyar, Sindh</small></div>
     </div>
-    <h1>I build apps, websites and AI videos that solve <span>local problems</span>.</h1>
-    <p class="lead">Web &amp; app developer, AI content creator and digital marketer. I turn everyday Pakistani problems — confusing electricity bills, costly weddings, building a home — into simple apps people can use in Urdu, Sindhi and English.</p>
-    <div class="cta">
-      <a class="btn b-wa wa-link" href="https://wa.me/923082560977" target="_blank" rel="noopener">Start a project on WhatsApp</a>
-      <a class="btn b-ghost" href="#work">See my work</a>
+    <h1 class="intro"><span class="ln">I build <span class="rot" id="rot" aria-live="polite"><span class="rw">apps</span></span></span> <span class="ln">that solve <span class="acc">local problems</span>.</span></h1>
+    <p class="lead intro">Web &amp; app developer, AI content creator and digital marketer. I turn everyday Pakistani problems — confusing electricity bills, costly weddings, building a home — into simple apps people can use in Urdu, Sindhi and English.</p>
+    <div class="cta intro">
+      <a class="btn b-wa wa-link mag" href="https://wa.me/923082560977" target="_blank" rel="noopener">Start a project on WhatsApp</a>
+      <a class="btn b-ghost mag" href="#work">See my work</a>
     </div>
-    <div class="tags"><span>Web development</span><span>SaaS prototypes</span><span>AI video</span><span>Amazon PPC</span><span>Logo design</span><span>YouTube &amp; Facebook</span></div>
+    <div class="tags intro"><span>Web development</span><span>SaaS prototypes</span><span>AI video</span><span>Amazon PPC</span><span>Logo design</span><span>YouTube &amp; Facebook</span></div>
   </div>
 
-  <div class="stage">
-    <div class="ring"></div>
+  <div class="stage" id="stage">
+    <div class="glow"></div><div class="ring"></div><div class="orbit"></div>
     <img class="portrait" src="assets-fayaz-portrait.webp" alt="Fayaz Khan in a cream kameez, web developer and AI content creator" width="640" height="640">
     <div class="chip c1"><b>Bill Bachao</b><small>SaaS prototype</small></div>
     <div class="chip c2"><b>Foyo Survivals</b><small>AI story channel</small></div>
     <div class="chip c3"><span class="dot"></span>Available for projects</div>
   </div>
 </div></header>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track"><span>Web apps</span><i>✦</i><span>SaaS prototypes</span><i>✦</i><span>Logo design</span><i>✦</i><span>AI story videos</span><i>✦</i><span>T-shirt design</span><i>✦</i><span>Amazon PPC</span><i>✦</i><span>Brand identity</span><i>✦</i><span>YouTube growth</span><i>✦</i><span>Urdu · Sindhi · English</span><i>✦</i><span>Web apps</span><i>✦</i><span>SaaS prototypes</span><i>✦</i><span>Logo design</span><i>✦</i><span>AI story videos</span><i>✦</i><span>T-shirt design</span><i>✦</i><span>Amazon PPC</span><i>✦</i><span>Brand identity</span><i>✦</i><span>YouTube growth</span><i>✦</i><span>Urdu · Sindhi · English</span><i>✦</i></div></div>
 
 <style>
 .alt{background:var(--bg2)}
@@ -348,6 +414,42 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     document.getElementById("rMail").addEventListener("click",()=>{const m=build();if(m)location.href="mailto:fayazkhanlashari453@gmail.com?subject="+encodeURIComponent("Review for Fayaz Khan")+"&body="+encodeURIComponent(m)});
   }
   document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+<script>
+{
+  const root=document.documentElement, reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, fine=matchMedia("(pointer:fine)").matches;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add("ready")));
+  // rotating word
+  const words=["apps","websites","brands","AI videos","logos","SaaS"]; let wi=0; const rot=document.getElementById("rot");
+  if(rot&&!reduce) setInterval(()=>{const cur=rot.querySelector(".rw:not(.out)");wi=(wi+1)%words.length;const nx=document.createElement("span");nx.className="rw in";nx.textContent=words[wi];rot.appendChild(nx);
+    requestAnimationFrame(()=>{cur.classList.add("out");nx.getBoundingClientRect();nx.classList.remove("in")});setTimeout(()=>cur.remove(),600)},2400);
+  // scroll progress
+  const prog=document.getElementById("prog");
+  const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`};
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+  // hero spotlight + portrait parallax
+  const hero=document.getElementById("top"), stage=document.getElementById("stage");
+  if(fine&&!reduce){hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    hero.style.setProperty("--mx",x*100+"%");hero.style.setProperty("--my",y*100+"%");
+    const dx=x-.5,dy=y-.5;stage.querySelector(".portrait").style.transform=`translateX(-50%) translate(${dx*-14}px,${dy*-10}px)`;
+    stage.querySelectorAll(".chip").forEach((c,i)=>c.style.transform=`translate(${dx*(18+i*8)}px,${dy*(14+i*6)}px)`)});}
+  // scroll reveal (with stagger inside grids)
+  const groups=[".head",".subh","#work .lead",".grid .proj",".vids",".logos figure",".tees figure",".svc>div",".about .wrap>div>*",".about .studio",".facts>div",".rev-empty",".rform",".contact h2",".contact .lead",".contact .cta",".socials a","section h2"];
+  const seen=new Set();
+  groups.forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>{if(seen.has(el))return;seen.add(el);el.classList.add("rv");el.style.setProperty("--d",Math.min(i%6,5)*0.08+"s")}));
+  if(!reduce&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("on");io.unobserve(en.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+    document.querySelectorAll(".rv").forEach(el=>io.observe(el));} else document.querySelectorAll(".rv").forEach(el=>el.classList.add("on"));
+  // 3D tilt
+  if(fine&&!reduce){const tilt=el=>{el.classList.add("tilt");const s=document.createElement("span");s.className="shine";el.appendChild(s);
+      el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.classList.add("t-on");
+        el.style.transform=`perspective(900px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateY(-6px)`;el.style.setProperty("--sx",x*100+"%");el.style.setProperty("--sy",y*100+"%")});
+      el.addEventListener("pointerleave",()=>{el.classList.remove("t-on");el.style.transform=""})};
+    const applyTilt=()=>document.querySelectorAll(".proj,.logos figure,.tees figure").forEach(el=>{if(!el.classList.contains("tilt"))tilt(el)});
+    applyTilt();setTimeout(applyTilt,500);
+    // magnetic buttons
+    document.querySelectorAll(".mag").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener("pointerleave",()=>b.style.transform="")});
+  }
 }
 </script>
 </body>
